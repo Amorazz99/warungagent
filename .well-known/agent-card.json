@@ -1,0 +1,20 @@
+{
+  "name": "WarungAgent",
+  "description": "Ask Warung Bu Sari (demo Indonesian food stall) about menu, prices, stock and opening hours, fill a cart and place a demo pickup order.",
+  "version": "0.1.0",
+  "capabilities": {
+    "streaming": false
+  },
+  "skills": [
+    {
+      "id": "warung-menu-order",
+      "name": "Menu, stock and demo order",
+      "description": "Answer menu/stock/hours questions and place demo pickup orders for a demo Indonesian warung.",
+      "tags": [
+        "food",
+        "umkm",
+        "indonesia"
+      ]
+    }
+  ]
+}
