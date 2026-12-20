@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warung Bu Sari — WarungAgent (Open Agentic Web demo)</title>
+<meta name="description" content="Demo open agentic website for an Indonesian warung: menu, stock, opening hours and demo pickup orders, callable by people and other agent websites.">
+<link rel="stylesheet" href="styles.css">
+<link rel="agent-manifest" type="application/json" href="agent-manifest.json">
+</head>
+<body>
+<header>
+  <h1>🍚 Warung Bu Sari</h1>
+  <p class="tagline">Masakan rumahan Sumedang, harga warung, rasa pulang kampung.</p>
+  <p class="badge">WarungAgent · open agentic website demo · no real orders, no payment</p>
+</header>
+<main>
+  <section aria-labelledby="menu-h">
+    <h2 id="menu-h">Menu hari ini</h2>
+    <div id="menu" class="grid"></div>
+  </section>
+  <section aria-labelledby="cart-h">
+    <h2 id="cart-h">Keranjang / Cart</h2>
+    <div id="cart">Keranjang kosong.</div>
+  </section>
+  <section aria-labelledby="ask-h" class="assistant">
+    <h2 id="ask-h">Tanya Warung Bu Sari / Ask the warung</h2>
+    <p>Assistant runs in your browser and answers only from this site's data.
+       With your own LLM key it uses the published agent network; without a key it
+       answers menu, stock, hours and demo orders directly. Your key is sent only
+       to the router you choose, never to this site or other agent sites.</p>
+    <div id="samples"></div>
+    <div id="chat" aria-live="polite"></div>
+    <form id="chat-form">
+      <input id="chat-input" data-agent-check="input" type="text" placeholder="Yang pedas apa saja?" autocomplete="off">
+      <button type="submit" data-agent-check="send">Kirim</button>
+    </form>
+    <details>
+      <summary>⚙ AI model settings (bring your own key)</summary>
+      <label>Router base URL <input id="set-base" value="https://api.otari.ai/api/v1"></label>
+      <label>Model <input id="set-model" value="alibaba/qwen3.8-flash"></label>
+      <label>API key <input id="set-key" type="password" placeholder="sk-... (kept in this tab only)"></label>
+      <button id="set-save" type="button">Save for this tab</button>
+      <button id="set-clear" type="button">Forget key</button>
+    </details>
+  </section>
+  <section>
+    <h2>For other agent websites</h2>
+    <p>This site publishes <a href="agent-manifest.json">agent-manifest.json</a>,
+       <a href="warung_agent.network.json">warung_agent.network.json</a> and
+       <a href="links.json">links.json</a>. Other agent sites may run the
+       <code>warung_agent</code> network in their visitor's browser; the
+       <a href="bridge/action-bridge.html">action bridge</a> shares only read
+       actions (menu, stock, hours). Demo orders stay on this site, behind a
+       confirmation dialog. Private context is deny-by-default.</p>
+  </section>
+</main>
+<dialog id="confirm-dialog">
+  <h3>Konfirmasi pesanan demo</h3>
+  <pre id="confirm-details"></pre>
+  <p>Demo only — nothing is charged and no real order is sent.</p>
+  <button id="confirm-yes">Ya, buat pesanan demo</button>
+  <button id="confirm-no">Batal</button>
+</dialog>
+<footer><small>WarungAgent demo for the Open Agentic Web Challenge. Fictional warung, demo data.</small></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

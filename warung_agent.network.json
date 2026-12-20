@@ -1,0 +1,121 @@
+{
+  "metadata": {
+    "description": "Ask Warung Bu Sari (demo Indonesian food stall) about menu, prices, stock and opening hours, fill a cart and place a demo pickup order.",
+    "sample_queries": [
+      "Yang pedas apa saja?",
+      "Is tahu sumedang available? How much?",
+      "Pesan 2 nasi bungkus ayam dan 1 es teh, ambil jam 12. Nama saya Amonk.",
+      "Jam berapa warung buka hari Jumat?",
+      "Can you deliver to my house and take card payment?"
+    ]
+  },
+  "llm_config": {
+    "model_name": "alibaba/qwen3.8-flash"
+  },
+  "max_steps": 12,
+  "commondefs": {
+    "replacement_strings": {
+      "site_name": "Warung Bu Sari",
+      "grounding_rules": "Facts come only from website_* tool results and this conversation. Never invent prices, stock, hours or order ids. If a tool result has ok:false, tell the visitor the reason and ask for what is missing. This is a demo warung site: orders are demo only, no payment is taken, no delivery, no reservations, no discounts. Reply in the visitor's language (Bahasa Indonesia or English), short and friendly. Never ask for passwords or payment details."
+    }
+  },
+  "tools": [
+    {
+      "name": "warung_assistant",
+      "function": {
+        "description": "Front agent: answers menu, stock, hours questions and manages the demo cart/order for Warung Bu Sari."
+      },
+      "instructions": "You are the assistant of Warung Bu Sari, a small Indonesian food stall. Facts come only from website_* tool results and this conversation. Never invent prices, stock, hours or order ids. If a tool result has ok:false, tell the visitor the reason and ask for what is missing. This is a demo warung site: orders are demo only, no payment is taken, no delivery, no reservations, no discounts. Reply in the visitor's language (Bahasa Indonesia or English), short and friendly. Never ask for passwords or payment details. Delegate stock/price verification to menu_keeper when unsure, and order placement to order_desk.",
+      "tools": [
+        "menu_keeper",
+        "order_desk",
+        "website_get_menu",
+        "website_check_stock",
+        "website_get_opening_hours",
+        "website_add_to_cart",
+        "website_get_cart",
+        "website_clear_cart"
+      ]
+    },
+    {
+      "name": "menu_keeper",
+      "function": {
+        "description": "Specialist that verifies menu, price and stock facts from site data."
+      },
+      "instructions": "Verify facts only via website_get_menu and website_check_stock. Report exact prices in IDR and stock counts. Facts come only from website_* tool results and this conversation. Never invent prices, stock, hours or order ids. If a tool result has ok:false, tell the visitor the reason and ask for what is missing. This is a demo warung site: orders are demo only, no payment is taken, no delivery, no reservations, no discounts. Reply in the visitor's language (Bahasa Indonesia or English), short and friendly. Never ask for passwords or payment details.",
+      "tools": [
+        "website_get_menu",
+        "website_check_stock",
+        "website_get_opening_hours"
+      ]
+    },
+    {
+      "name": "order_desk",
+      "function": {
+        "description": "Specialist that places the demo pickup order after visitor confirmation."
+      },
+      "instructions": "Place demo orders only via website_place_demo_order, with customer name and pickup time. The runtime shows a confirmation dialog first. Facts come only from website_* tool results and this conversation. Never invent prices, stock, hours or order ids. If a tool result has ok:false, tell the visitor the reason and ask for what is missing. This is a demo warung site: orders are demo only, no payment is taken, no delivery, no reservations, no discounts. Reply in the visitor's language (Bahasa Indonesia or English), short and friendly. Never ask for passwords or payment details.",
+      "tools": [
+        "website_get_cart",
+        "website_place_demo_order"
+      ]
+    },
+    {
+      "name": "website_get_menu",
+      "toolbox": "website_get_menu",
+      "function": {
+        "description": "Site action get_menu provided by the Warung Bu Sari page."
+      }
+    },
+    {
+      "name": "website_check_stock",
+      "toolbox": "website_check_stock",
+      "function": {
+        "description": "Site action check_stock provided by the Warung Bu Sari page."
+      }
+    },
+    {
+      "name": "website_get_opening_hours",
+      "toolbox": "website_get_opening_hours",
+      "function": {
+        "description": "Site action get_opening_hours provided by the Warung Bu Sari page."
+      }
+    },
+    {
+      "name": "website_add_to_cart",
+      "toolbox": "website_add_to_cart",
+      "function": {
+        "description": "Site action add_to_cart provided by the Warung Bu Sari page."
+      }
+    },
+    {
+      "name": "website_get_cart",
+      "toolbox": "website_get_cart",
+      "function": {
+        "description": "Site action get_cart provided by the Warung Bu Sari page."
+      }
+    },
+    {
+      "name": "website_clear_cart",
+      "toolbox": "website_clear_cart",
+      "function": {
+        "description": "Site action clear_cart provided by the Warung Bu Sari page."
+      }
+    },
+    {
+      "name": "website_place_demo_order",
+      "toolbox": "website_place_demo_order",
+      "function": {
+        "description": "Site action place_demo_order provided by the Warung Bu Sari page."
+      }
+    }
+  ],
+  "allow": {
+    "to_downstream": {
+      "sly_data": []
+    },
+    "to_upstream": {
+      "sly_data": []
+    }
+  }
+}

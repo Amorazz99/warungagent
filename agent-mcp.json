@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "warung_agent",
+  "front_man": "warung_assistant",
+  "available": false,
+  "reason": "Static bundle; a public MCP facade requires an application host."
+}

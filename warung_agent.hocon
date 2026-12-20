@@ -1,0 +1,35 @@
+# WarungAgent network (authoring form). The published, resolved form is
+# warung_agent.network.json next to this file (JSON is valid HOCON).
+metadata {
+    description = "Ask Warung Bu Sari (demo Indonesian food stall) about menu, prices, stock and opening hours, fill a cart and place a demo pickup order."
+}
+llm_config {
+    model_name = "alibaba/qwen3.8-flash"
+}
+max_steps = 12
+tools = [
+    {
+        name = "warung_assistant"
+        function { description = "Front agent for Warung Bu Sari: menu, stock, hours, demo cart and order." }
+        instructions = "You are the assistant of Warung Bu Sari, a small Indonesian food stall. Facts come only from website_* tool results. Never invent prices, stock, hours or order ids. Demo orders only: no payment, no delivery, no reservations. Reply in the visitor's language (Bahasa Indonesia or English)."
+        tools = ["menu_keeper", "order_desk", "website_get_menu", "website_check_stock",
+                 "website_get_opening_hours", "website_add_to_cart", "website_get_cart", "website_clear_cart"]
+    },
+    {
+        name = "menu_keeper"
+        function { description = "Verifies menu, price and stock facts from site data." }
+        instructions = "Verify facts only via website_get_menu and website_check_stock. Report exact IDR prices and stock."
+        tools = ["website_get_menu", "website_check_stock", "website_get_opening_hours"]
+    },
+    {
+        name = "order_desk"
+        function { description = "Places the demo pickup order after visitor confirmation." }
+        instructions = "Place demo orders only via website_place_demo_order with customer name and pickup time. The runtime shows a confirmation dialog first."
+        tools = ["website_get_cart", "website_place_demo_order"]
+    }
+]
+# Private context is deny-by-default across site boundaries: nothing is shared.
+allow {
+    to_downstream { sly_data = [] }
+    to_upstream { sly_data = [] }
+}

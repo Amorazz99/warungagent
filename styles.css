@@ -1,0 +1,19 @@
+:root{--primary:#0f766e;--accent:#b45309;--bg:#fffaf0;--ink:#1f2937}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+header{background:var(--primary);color:#fff;padding:2rem 1rem;text-align:center}
+header h1{margin:0}.tagline{font-size:1.1rem}.badge{opacity:.9;font-size:.9rem}
+main{max-width:960px;margin:0 auto;padding:1rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem}
+.card{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:1rem}
+button{background:var(--primary);color:#fff;border:0;border-radius:8px;padding:.5rem 1rem;cursor:pointer}
+button:disabled{background:#9ca3af;cursor:not-allowed}
+.chip{background:#fff;color:var(--primary);border:1px solid var(--primary);margin:.2rem}
+.assistant{background:#fff;border:2px solid var(--primary);border-radius:12px;padding:1rem}
+#chat{display:flex;flex-direction:column;gap:.5rem;margin:1rem 0;max-height:420px;overflow:auto}
+.bubble{white-space:pre-wrap;padding:.6rem .9rem;border-radius:12px;max-width:85%}
+.bubble.user{align-self:flex-end;background:var(--primary);color:#fff}
+.bubble.agent{align-self:flex-start;background:#ecfdf5;border:1px solid #a7f3d0}
+#chat-form{display:flex;gap:.5rem}#chat-input{flex:1;padding:.6rem;border-radius:8px;border:1px solid #d1d5db}
+details{margin-top:1rem}details label{display:block;margin:.4rem 0}details input{width:100%;padding:.4rem}
+dialog{border-radius:12px;border:1px solid #d1d5db;max-width:420px}
+footer{text-align:center;padding:1rem;opacity:.8}
