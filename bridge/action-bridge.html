@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>WarungAgent action bridge</title></head>
+<body>
+<p>WarungAgent action bridge. Other agent websites embed this page in an iframe and
+call the shared read actions (get_menu, check_stock, get_opening_hours) with
+postMessage: <code>{type:"warungagent:call", id, action, args}</code>.
+Replies: <code>{type:"warungagent:result", id, result}</code>.
+No private context is accepted or returned; writes are not shared.</p>
+<script type="module">
+import { SHARED_ACTIONS } from "./bridge-actions.js";
+addEventListener("message", (ev) => {
+  const msg = ev.data || {};
+  if (msg.type !== "warungagent:call") return;
+  const entry = SHARED_ACTIONS[msg.action];
+  const reply = (result) => ev.source?.postMessage(
+    { type: "warungagent:result", id: msg.id, result }, { targetOrigin: ev.origin });
+  if (!entry) return reply({ ok: false, reason: `Action not shared: ${msg.action}` });
+  if (!entry.callerOrigins.includes("*") && !entry.callerOrigins.includes(ev.origin))
+    return reply({ ok: false, reason: `Origin not allowed: ${ev.origin}` });
+  try { reply(entry.handler(msg.args || {})); }
+  catch (e) { reply({ ok: false, reason: String(e.message || e) }); }
+});
+parent.postMessage({ type: "warungagent:ready", actions: Object.keys(SHARED_ACTIONS) }, "*");
+</script>
+</body></html>

@@ -1,0 +1,85 @@
+{
+  "brand": "WarungAgent \u2014 Warung Bu Sari Assistant",
+  "networks": [
+    {
+      "name": "warung_agent",
+      "front_man": "warung_assistant",
+      "hocon": "./warung_agent.network.json",
+      "description": "Ask Warung Bu Sari (demo Indonesian food stall) about menu, prices, stock and opening hours, fill a cart and place a demo pickup order.",
+      "tags": [
+        "agentified-website",
+        "umkm",
+        "indonesia",
+        "food"
+      ],
+      "sample_queries": [
+        "Yang pedas apa saja?",
+        "Is tahu sumedang available? How much?",
+        "Pesan 2 nasi bungkus ayam dan 1 es teh, ambil jam 12. Nama saya Amonk.",
+        "Jam berapa warung buka hari Jumat?",
+        "Can you deliver to my house and take card payment?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "open-reads",
+    "deny_origins": [],
+    "note": "Other agent sites may run this network; the bridge shares only read actions (menu, stock, hours). Writes and demo orders stay on this site."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "warung_agent",
+    "front_man": "warung_assistant",
+    "available": false,
+    "reason": "Static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0f766e"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "warung_agent",
+        "front_man": "warung_assistant",
+        "aliases": [
+          "warung_agent",
+          "warung_assistant"
+        ],
+        "url": "warung_agent"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_menu",
+      "check_stock",
+      "get_opening_hours",
+      "add_to_cart",
+      "get_cart",
+      "clear_cart",
+      "place_demo_order"
+    ]
+  }
+}
